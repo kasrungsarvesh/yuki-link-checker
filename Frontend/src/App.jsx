@@ -127,9 +127,13 @@ const errorMessage = (error) =>
     : error.response
       ? `Request failed with HTTP ${error.response.status}.`
       : "Could not reach the backend. Check that it is running and try again.");
+const backendEndpoint =
+  import.meta.env.VITE_API_BASE_URL?.trim() ||
+  import.meta.env.VITE_API_PROXY_TARGET?.trim() ||
+  "http://localhost:8080";
 const hostOf = (value) => {
   try {
-    return new URL(value).hostname;
+    return new URL(value).host;
   } catch {
     return value || "—";
   }
@@ -517,10 +521,10 @@ function App() {
                 <strong>{healthLabel}</strong>
                 <small>
                   {health === "online"
-                    ? "API endpoint responding"
+                    ? `API endpoint · ${hostOf(backendEndpoint)}`
                     : health === "checking"
                       ? "Checking health endpoint"
-                      : "Local API · port 8080"}
+                      : `Backend · ${hostOf(backendEndpoint)}`}
                 </small>
               </div>
               <button
@@ -1191,7 +1195,11 @@ function Checker({
                 URL list <span>one entry per line</span>
               </label>
               <div className="code-editor">
-        <div className="line-numbers" aria-hidden="true" ref={lineNumbers}>
+                <div
+                  className="line-numbers"
+                  aria-hidden="true"
+                  ref={lineNumbers}
+                >
                   {Array.from({ length: lines }, (_, i) => (
                     <span key={i}>{i + 1}</span>
                   ))}
@@ -1209,11 +1217,12 @@ function Checker({
                   spellCheck="false"
                   disabled={busy}
                   aria-describedby="editor-help"
-          onScroll={(event) => {
-            if (lineNumbers.current) {
-              lineNumbers.current.scrollTop = event.currentTarget.scrollTop;
-            }
-          }}
+                  onScroll={(event) => {
+                    if (lineNumbers.current) {
+                      lineNumbers.current.scrollTop =
+                        event.currentTarget.scrollTop;
+                    }
+                  }}
                 />
               </div>
               <div className="editor-foot" id="editor-help">
@@ -1408,7 +1417,7 @@ function Checker({
                     ? "Checking connection"
                     : "Backend unavailable"}
               </strong>
-              <small>Spring Boot · localhost:8080</small>
+              <small>Spring Boot · {hostOf(backendEndpoint)}</small>
             </div>
           </div>
           <p className="context-copy">
@@ -1753,8 +1762,8 @@ function ReportView({
               value={pageSize}
               onChange={(e) => setPageSize(e.target.value)}
             >
-            <option value="5">5</option>
-            <option value="10">10</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
               <option value="20">20</option>
               <option value="50">50</option>
             </select>
@@ -2100,11 +2109,7 @@ function ApiReference({ copied, onCopy }) {
       <div className="api-origin">
         <Globe2 size={16} />
         <span>Base URL</span>
-        <code>
-          {import.meta.env.VITE_API_BASE_URL ||
-            import.meta.env.VITE_API_PROXY_TARGET ||
-            "http://localhost:8080"}
-        </code>
+        <code>{backendEndpoint}</code>
         <span className="api-origin-note">
           Health status is checked against the running backend.
         </span>

@@ -102,7 +102,7 @@ Backend settings are declared in `Backend/LinkChecker/src/main/resources/applica
 | Setting | Default | Purpose |
 |---|---:|---|
 | `SERVER_PORT` | `8080` | Spring Boot server port |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Explicit comma-separated browser origins allowed by backend CORS |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173,https://yuki-link-checker.vercel.app` | Explicit comma-separated browser origins allowed by backend CORS |
 | `link-checker.connect-timeout` | `5s` | HTTP client connection timeout |
 | `link-checker.request-timeout` | `10s` | Overall per-URL deadline, shared by DNS checks and redirects |
 | `link-checker.max-redirects` | `5` | Maximum redirect hops followed |
@@ -113,6 +113,16 @@ Backend settings are declared in `Backend/LinkChecker/src/main/resources/applica
 | `link-checker.user-agent` | `YukiLinkChecker/1.0` | Outbound HTTP User-Agent |
 
 The frontend includes [`Frontend/.env.example`](Frontend/.env.example). Copy it to `.env.local` when you need a browser-visible API base URL or a different Vite proxy target. The template leaves `VITE_API_BASE_URL` blank so local requests use the Vite `/api` proxy. `VITE_API_PROXY_TARGET` changes the proxy destination for both development and preview. For direct cross-origin browser requests, configure the backend `CORS_ALLOWED_ORIGINS` to include the frontend origin. Do not put secrets in Vite variables: `VITE_*` values are exposed to browser code.
+
+### Production deployment CORS
+
+The backend CORS allowlist is configured by `CORS_ALLOWED_ORIGINS`. Set this Render environment variable to the comma-separated, exact browser origins below (no trailing slash):
+
+```text
+CORS_ALLOWED_ORIGINS=https://yuki-link-checker.vercel.app,http://localhost:5173,http://127.0.0.1:5173
+```
+
+In Vercel, set `VITE_API_BASE_URL` to `https://yuki-link-checker-backend.onrender.com` for the Production deployment. Redeploy the Vercel frontend after changing this build-time variable. Redeploy/restart the Render backend after setting its environment variable. Keep the local origins in the Render list so localhost development remains allowed. Add each Vercel Preview origin explicitly to `CORS_ALLOWED_ORIGINS` if previews also need backend access; do not use a wildcard. CORS is applied to `/api/**`; GET, POST, and OPTIONS are allowed with `Content-Type` and `Accept` request headers. The exact Vercel origin must match the deployed frontend URL.
 
 Backend configuration can be overridden with standard Spring Boot environment/property binding. Keep private local overrides out of Git; `.env` files are ignored except for `.env.example` templates.
 

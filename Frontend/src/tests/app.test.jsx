@@ -327,6 +327,7 @@ describe("YUKI Link Checker premium workspace", () => {
     expect(
       screen.getByRole("heading", { name: "API Reference" }),
     ).toBeInTheDocument();
+    expect(screen.getByText("http://localhost:8080")).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", { name: "Copy /api/v1/links/health" }),
     );
