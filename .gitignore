@@ -1,0 +1,68 @@
+# Java / Gradle build output and caches
+.gradle/
+**/.gradle/
+build/
+**/build/
+target/
+**/target/
+bin/
+**/bin/
+out/
+**/out/
+*.class
+
+# Java IDE and workspace metadata
+.metadata/
+**/.metadata/
+.settings/
+**/.settings/
+.project
+**/.project
+.classpath
+**/.classpath
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+
+# JavaScript dependencies and generated output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+**/coverage/
+
+# Environment files: keep only checked-in templates
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+
+# Credentials, certificates, and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.*
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*

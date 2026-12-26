@@ -1,0 +1,24 @@
+package com.yuki.linkchecker.enums;
+
+public enum LinkStatus {
+    WORKING,
+    REDIRECTED,
+    BROKEN,
+    AUTH_REQUIRED,
+    ACCESS_DENIED,
+    RATE_LIMITED,
+    CLIENT_ERROR,
+    SERVER_ERROR,
+    INVALID_URL,
+    UNSUPPORTED_PROTOCOL,
+    DUPLICATE,
+    TIMEOUT,
+    DNS_ERROR,
+    CONNECTION_ERROR,
+    SSL_ERROR,
+    REDIRECT_LOOP,
+    REDIRECT_LIMIT_EXCEEDED,
+    REDIRECT_ERROR,
+    BLOCKED_URL,
+    UNKNOWN_ERROR
+}

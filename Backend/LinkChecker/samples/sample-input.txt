@@ -1,0 +1,13 @@
+https://example.com
+https://www.google.com
+https://github.com
+https://httpbin.org/status/404
+https://httpbin.org/status/500
+https://httpbin.org/status/401
+https://httpbin.org/status/403
+https://httpbin.org/redirect/1
+https://example.com
+invalid-url
+ftp://example.com
+https://nonexistent.invalid
+http://127.0.0.1
